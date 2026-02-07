@@ -92,38 +92,45 @@
 <div class="card" id="app"></div>
 
 <script>
-const app = document.getElementById("app");
-const params = new URLSearchParams(window.location.search);
-const name = params.get("name");
+document.addEventListener("DOMContentLoaded", function () {
 
-// 1️⃣ Name input screen
-if (!name) {
-    app.innerHTML = `
-        <h1>🌹 Rose Day Surprise</h1>
-        <p>Enter your partner's name</p>
-        <input type="text" id="nameInput" placeholder="Their name...">
-        <button class="btn-primary" onclick="generateLink()">Generate Link</button>
-        <div id="linkArea"></div>
-    `;
-}
+    const app = document.getElementById("app");
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
 
-// 2️⃣ Proposal card
-else {
-    app.innerHTML = `
-        <div class="rose">🌹</div>
-        <h1>Hey ${name} 💖</h1>
-        <p>Will you accept my rose<br>and be mine always?</p>
-        <br>
-        <button class="btn-yes" id="yesBtn" onclick="yesClicked()">Yes</button>
-        <button class="btn-no" onclick="noClicked()">No</button>
-    `;
-}
+    // 1️⃣ Name input screen
+    if (!name) {
+        app.innerHTML = `
+            <h1>🌹 Rose Day Surprise</h1>
+            <p>Enter your partner's name</p>
+            <input type="text" id="nameInput" placeholder="Their name...">
+            <button class="btn-primary" onclick="generateLink()">Generate Link</button>
+            <div id="linkArea"></div>
+        `;
+    }
+
+    // 2️⃣ Proposal card
+    else {
+        app.innerHTML = `
+            <div class="rose">🌹</div>
+            <h1>Hey ${name} 💖</h1>
+            <p>Will you accept my rose<br>and be mine always?</p>
+            <br>
+            <button class="btn-yes" id="yesBtn" onclick="yesClicked()">Yes</button>
+            <button class="btn-no" onclick="noClicked()">No</button>
+        `;
+    }
+
+    // make app accessible to other functions
+    window.app = app;
+    window.nameFromUrl = name;
+});
 
 function generateLink() {
     const input = document.getElementById("nameInput").value.trim();
     if (!input) return alert("Please enter a name");
 
-    const link = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(input)}`;
+    const link = `${window.location.origin}/?name=${encodeURIComponent(input)}`;
     document.getElementById("linkArea").innerHTML = `
         <p>Copy & send this link 💌</p>
         <div class="link-box">${link}</div>
@@ -132,22 +139,26 @@ function generateLink() {
 
 function yesClicked() {
     app.innerHTML = `
-        <div class="rose">💖</div>
-        <h1>Yayyy ${name}! 🌹</h1>
+        <div class="rose">🌹💖</div>
+        <h1>Buddhu, Happy Rose Day 🌹</h1>
+        <h2>Hey ${nameFromUrl}… ❤️</h2>
         <p>
-            You just made my Rose Day unforgettable.<br>
-            This rose carries all my love, care & promises 🌸<br><br>
-            Forever starts today 💞
+            You made my world pause for a moment ✨<br>
+            This rose holds my heart and all my promises 🌸<br><br>
+            Not just today — always 💍<br>
+            I choose you, again and again 💞
         </p>
     `;
 }
 
 function noClicked() {
     const yesBtn = document.getElementById("yesBtn");
-    let currentSize = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+    let currentSize = parseFloat(getComputedStyle(yesBtn).fontSize);
     yesBtn.style.fontSize = (currentSize + 5) + "px";
 }
 </script>
 
+
 </body>
 </html>
+
