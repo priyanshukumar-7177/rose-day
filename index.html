@@ -4,87 +4,122 @@
 <meta charset="UTF-8">
 <title>Rose Day 💖</title>
 <style>
-    body {
-        margin: 0;
-        font-family: 'Segoe UI', sans-serif;
-        background: linear-gradient(135deg, #ff758c, #ff7eb3);
-        height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-    }
+/* ===== Base styles (desktop) ===== */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
 
-    .card {
-        background: rgba(255, 255, 255, 0.15);
-        backdrop-filter: blur(10px);
-        padding: 30px;
-        border-radius: 20px;
-        width: 90%;
-        max-width: 420px;
-        text-align: center;
-        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
-    }
+.card {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(14px);
+    padding: 36px 28px;
+    border-radius: 26px;
+    width: 520px;        /* default desktop width */
+    height: 430px;       /* default desktop height */
+    text-align: center;
+    box-shadow: 0 22px 45px rgba(0,0,0,0.28);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
 
-    h1 {
-        margin-bottom: 15px;
-    }
+/* Elements inside card */
+.rose {
+    font-size: 48px;
+    margin-bottom: 12px;
+    animation: float 2s infinite ease-in-out;
+}
 
-    input {
-        width: 100%;
-        padding: 12px;
-        border-radius: 10px;
-        border: none;
-        outline: none;
-        font-size: 16px;
-        margin-bottom: 15px;
-    }
+h1 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
 
-    button {
-        padding: 12px 25px;
-        border-radius: 25px;
-        border: none;
-        font-size: 16px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
+h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
 
-    .btn-primary {
-        background: #ff4d6d;
-        color: white;
-    }
+p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
 
-    .btn-yes {
-        background: #ff4d6d;
-        color: white;
-        margin-right: 10px;
-    }
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
 
-    .btn-no {
-        background: #444;
-        color: white;
-    }
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin: 5px 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
 
-    .link-box {
-        word-break: break-all;
-        background: rgba(0,0,0,0.2);
-        padding: 10px;
-        border-radius: 10px;
-        margin-top: 10px;
-        font-size: 14px;
-    }
+.btn-primary,
+.btn-yes {
+    background: #ff4d6d;
+    color: white;
+}
 
-    .rose {
-        font-size: 60px;
-        margin-bottom: 10px;
-        animation: float 2s infinite ease-in-out;
-    }
+.btn-no {
+    background: #444;
+    color: white;
+}
 
-    @keyframes float {
-        0% { transform: translateY(0); }
-        50% { transform: translateY(-10px); }
-        100% { transform: translateY(0); }
-    }
+.link-box {
+    word-break: break-word;
+    background: rgba(255, 43, 43, 0.84);
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* Floating rose animation */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+
+/* ===== Input field ===== */
+input {
+    width: 90%;
+    padding: 16px;
+    border-radius: 16px;
+    font-size: 16px;
+    margin-bottom: 16px;
+    border: none;                     /* remove border */
+    outline: none;                    /* remove focus outline */
+    box-shadow: none;                 /* remove any default shadow */
+    background: rgba(255,255,255,0.15); /* subtle glass background */
+    color: #fff;
+    text-align: center;
+}
+
+input::placeholder {
+    color: rgba(115, 59, 59, 0.7);
+}
+
+
+
 </style>
 </head>
 <body>
@@ -161,4 +196,5 @@ function noClicked() {
 
 </body>
 </html>
+
 
